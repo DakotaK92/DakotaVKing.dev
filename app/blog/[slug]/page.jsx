@@ -35,7 +35,12 @@ export default async function BlogPostPage({ params }) {
   }
 
   const images = note.images ?? [
-    { src: note.image, alt: note.imageAlt },
+    {
+      src: note.image,
+      alt: note.imageAlt,
+      width: note.imageWidth,
+      height: note.imageHeight,
+    },
   ];
 
   return (
@@ -63,25 +68,35 @@ export default async function BlogPostPage({ params }) {
           <p className="section-copy mt-5 max-w-3xl">{note.excerpt}</p>
         </header>
 
-        <div className={`mt-6 grid gap-3 ${images.length > 1 ? "sm:grid-cols-2" : ""}`}>
-          {images.map((image) => (
+        <div
+          className={`mt-6 grid gap-4 ${
+            images.length > 1 ? "sm:grid-cols-2" : "mx-auto w-full max-w-2xl"
+          }`}
+        >
+          {images.map((image, index) => (
             <div
               key={image.src}
-              className="relative aspect-[1.6] overflow-hidden rounded-[1.5rem] border border-[var(--border-soft)] bg-[var(--panel-strong)]"
+              className="overflow-hidden rounded-[1.5rem] border border-[var(--border-soft)] bg-[var(--panel-strong)]"
             >
               <Image
                 src={image.src}
                 alt={image.alt}
-                fill
-                sizes="(max-width: 639px) 100vw, 50vw"
-                className="object-cover"
+                width={image.width}
+                height={image.height}
+                priority={index === 0}
+                sizes={
+                  images.length > 1
+                    ? "(max-width: 639px) 100vw, 50vw"
+                    : "(max-width: 767px) 100vw, 42rem"
+                }
+                className="block h-auto w-full"
               />
             </div>
           ))}
         </div>
 
         <div className="glass-panel mt-6 rounded-[2rem] p-6 sm:p-8 md:p-10">
-          <div className="mx-auto max-w-2xl space-y-6">
+          <div className="mx-auto max-w-3xl space-y-6">
             {note.content?.map((paragraph) => (
               <p key={paragraph} className="text-base leading-8 text-[var(--muted-text)] md:text-lg">
                 {paragraph}
