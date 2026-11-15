@@ -97,7 +97,7 @@ export default function ServicesPage() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-[var(--accent)] text-[var(--button-text)] hover:bg-[var(--accent-hover)]"
+                  className="bg-[var(--accent)] text-[var(--button-text)] hover:bg-[var(--accent-hover)] hover:text-black"
                 >
                   <Link href="/contact" className="flex items-center gap-2">
                     Tell me about your project
@@ -160,7 +160,7 @@ export default function ServicesPage() {
             {services.map((service) => (
               <article
                 key={service.number}
-                className="glass-panel group flex h-full flex-col rounded-[1.75rem] p-6 transition-transform hover:-translate-y-1 sm:p-7"
+                className="glass-panel group flex h-full flex-col rounded-[1.75rem] p-6 sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-2xl text-[var(--accent)]">
@@ -253,7 +253,7 @@ export default function ServicesPage() {
           <Button
             asChild
             size="lg"
-            className="shrink-0 bg-[var(--accent)] text-[var(--button-text)] hover:bg-[var(--accent-hover)]"
+            className="shrink-0 bg-[var(--accent)] text-[var(--button-text)] hover:bg-[var(--accent-hover)] hover:text-black"
           >
             <Link href="/contact" className="flex items-center gap-2">
               Start a conversation

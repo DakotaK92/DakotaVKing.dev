@@ -149,7 +149,7 @@ const Contact = () => {
               <Button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-[var(--accent)] text-[var(--button-text)] shadow-lg hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] sm:w-fit sm:min-w-48"
+                className="w-full bg-[var(--accent)] text-[var(--button-text)] shadow-lg hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] sm:w-fit sm:min-w-48 hover:text-black"
               >
                 {isPending ? "Sending your message..." : "Send project inquiry"}
               </Button>
