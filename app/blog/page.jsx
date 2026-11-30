@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
-import { blogNotesNewestFirst } from "../../lib/blog-notes";
+import { blogNotesNewestFirst, formatBlogDate } from "../../lib/blog-notes";
 
 export default function BlogPage() {
   return (
@@ -55,7 +55,7 @@ export default function BlogPage() {
                   <span className="text-[var(--accent-text)]">{note.category}</span>
                   <span className="h-1 w-1 rounded-full bg-[var(--muted-text)]" aria-hidden="true" />
                   <time className="text-[var(--muted-text)]" dateTime={note.date}>
-                    {note.date}
+                    {formatBlogDate(note.date)}
                   </time>
                 </div>
                 <h2 className="mt-3 text-2xl font-black text-[var(--text)]">

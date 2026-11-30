@@ -5,7 +5,7 @@ import { Button } from "../components/ui/button";
 import Photo from "../components/Photo";
 import Social from "../components/Social";
 import Stats from "../components/Stats";
-import { blogNotesNewestFirst } from "../lib/blog-notes";
+import { blogNotesNewestFirst, formatBlogDate } from "../lib/blog-notes";
 
 const featuredWork = [
   {
@@ -200,7 +200,7 @@ export default function Home() {
                   <span className="text-[var(--accent-text)]">{note.category}</span>
                   <span className="h-1 w-1 rounded-full bg-[var(--muted-text)]" aria-hidden="true" />
                   <time className="text-[var(--muted-text)]" dateTime={note.date}>
-                    {note.date}
+                    {formatBlogDate(note.date)}
                   </time>
                 </div>
                 <h3 className="mt-3 text-xl font-black text-[var(--text)] sm:text-2xl">

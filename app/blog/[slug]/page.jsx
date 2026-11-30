@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
-import { blogNotes } from "../../../lib/blog-notes";
+import { blogNotes, formatBlogDate } from "../../../lib/blog-notes";
 
 function getNote(slug) {
   return blogNotes.find((note) => note.slug === slug);
@@ -59,7 +59,7 @@ export default async function BlogPostPage({ params }) {
             <span className="text-[var(--accent-text)]">{note.category}</span>
             <span className="h-1 w-1 rounded-full bg-[var(--muted-text)]" aria-hidden="true" />
             <time className="text-[var(--muted-text)]" dateTime={note.date}>
-              {note.date}
+              {formatBlogDate(note.date)}
             </time>
           </div>
           <h1 className="mt-4 text-3xl font-black text-[var(--text)] sm:text-4xl md:text-5xl">
