@@ -83,7 +83,7 @@ export default function Home() {
             >
               <Link
                 href="/assets/resume/Dakota_King_Resume_Professional.pdf"
-                download
+                download="Dakota_King_Resume_Professional.pdf"
                 className="inline-flex items-center gap-2"
               >
                 <FiDownload aria-hidden="true" /> Download resume

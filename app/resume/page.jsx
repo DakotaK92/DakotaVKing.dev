@@ -31,7 +31,7 @@ import { VscVscode } from "react-icons/vsc";
 import { Button } from "../../components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
-const resumeUrl = "/assets/resume/Dakota_King_Resume_Professional%20NEW.pdf";
+const resumeUrl = "/assets/resume/Dakota_King_Resume_Professional.pdf";
 
 const experience = [
   {
